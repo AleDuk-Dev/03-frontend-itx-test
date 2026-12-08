@@ -1,0 +1,43 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.count {
+  margin-top: var(--space-1);
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Auto-fills as many 220px+ columns as fit, but each column is at least a
+ * quarter of the row, so there are never more than four.
+ */
+.grid {
+  --gap: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(13.75rem, calc((100% - 3 * var(--gap)) / 4)), 1fr)
+  );
+  gap: var(--gap);
+  list-style: none;
+}
+
+.grid > li {
+  display: grid;
+}

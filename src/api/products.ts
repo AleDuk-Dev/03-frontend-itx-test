@@ -69,6 +69,6 @@ export function createProductsApi(cache: Cache, baseUrl = API_BASE_URL): Product
   };
 }
 
-export const productsApi = createProductsApi(
-  createCache({ storage: getBrowserStorage(), ttlMs: PRODUCT_CACHE_TTL_MS }),
-);
+export function createDefaultProductsApi(storage = getBrowserStorage()): ProductsApi {
+  return createProductsApi(createCache({ storage, ttlMs: PRODUCT_CACHE_TTL_MS }));
+}

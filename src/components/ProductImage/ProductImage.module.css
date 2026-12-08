@@ -1,0 +1,32 @@
+.frame {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+}
+
+.frame[data-size='card'] {
+  aspect-ratio: 4 / 4.2;
+  padding: var(--space-4);
+}
+
+.frame[data-size='detail'] {
+  aspect-ratio: 4 / 4.4;
+  padding: var(--space-6);
+}
+
+.image {
+  width: auto;
+  height: 100%;
+  max-height: 212px;
+  object-fit: contain;
+}
+
+.frame[data-size='detail'] .image {
+  max-height: 318px;
+}
+
+.fallback {
+  width: 40%;
+  height: auto;
+  color: var(--color-line);
+}
