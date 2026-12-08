@@ -101,3 +101,8 @@
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
+
+.error {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
