@@ -86,6 +86,32 @@ test('the search and cards are usable with the keyboard', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Flash (2017)' })).toBeVisible();
 });
 
+test('fast typing and mid-text edits keep every character', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('list', { name: 'Phones' })).toBeVisible();
+  const search = page.getByRole('searchbox');
+
+  await search.pressSequentially('iconia tab a700');
+  await expect(search).toHaveValue('iconia tab a700');
+  await expect(page).toHaveURL(/\?q=iconia\+tab\+a700$/);
+
+  await search.press('Home');
+  await search.pressSequentially('acer ');
+  await expect(search).toHaveValue('acer iconia tab a700');
+});
+
+test('the search text follows back and home navigation', async ({ page }) => {
+  await page.goto('/?q=flash');
+  const search = page.getByRole('searchbox');
+  await expect(search).toHaveValue('flash');
+
+  await page.getByRole('link', { name: 'Phone Shop' }).click();
+  await expect(search).toHaveValue('');
+
+  await page.goBack();
+  await expect(search).toHaveValue('flash');
+});
+
 for (const path of ['/', `/product/${ids.tabA700}`]) {
   test(`no automatically detectable accessibility issues on ${path}`, async ({ page }) => {
     await page.goto(path);

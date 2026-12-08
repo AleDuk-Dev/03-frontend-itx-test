@@ -1,5 +1,4 @@
 import { useDeferredValue, useMemo } from 'react';
-import { useSearchParams } from 'react-router';
 import { Button } from '../../components/Button/Button';
 import { LoadingState } from '../../components/LoadingState/LoadingState';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
@@ -7,6 +6,7 @@ import { SearchBox } from '../../components/SearchBox/SearchBox';
 import { StatusMessage } from '../../components/StatusMessage/StatusMessage';
 import { buildSearchIndex, filterProducts } from '../../features/products/search';
 import { useProducts } from '../../features/products/useProducts';
+import { useSearchQuery } from '../../features/products/useSearchQuery';
 import { useDocumentTitle } from '../../lib/useDocumentTitle';
 import styles from './ProductListPage.module.css';
 
@@ -16,16 +16,12 @@ const EAGER_IMAGES = 4;
 export function ProductListPage() {
   useDocumentTitle(null);
   const products = useProducts();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const query = searchParams.get('q') ?? '';
+  const [query, setQuery] = useSearchQuery();
   // Filtering runs on every change; deferring keeps typing responsive.
   const deferredQuery = useDeferredValue(query);
 
   const index = useMemo(() => buildSearchIndex(products.data ?? []), [products.data]);
   const results = useMemo(() => filterProducts(index, deferredQuery), [index, deferredQuery]);
-
-  const setQuery = (value: string) =>
-    setSearchParams(value ? { q: value } : {}, { replace: true, preventScrollReset: true });
 
   const listSearch = query ? `?${new URLSearchParams({ q: query }).toString()}` : '';
   const total = products.data?.length ?? 0;
