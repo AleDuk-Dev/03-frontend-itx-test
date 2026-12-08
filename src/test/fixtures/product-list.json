@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ZmGrkLRPXOTpxsU4jjAcv",
+    "brand": "Acer",
+    "model": "Iconia Talk S",
+    "price": "170",
+    "imgUrl": "https://itx-frontend-test.onrender.com/images/ZmGrkLRPXOTpxsU4jjAcv.jpg"
+  },
+  {
+    "id": "pMZMhe_ZaAPZoaCCtlDrg",
+    "brand": "Acer",
+    "model": "Liquid Jade 2",
+    "price": "",
+    "imgUrl": "https://itx-frontend-test.onrender.com/images/pMZMhe_ZaAPZoaCCtlDrg.jpg"
+  },
+  {
+    "id": "g18mWn2tnbOq2HJx98pTb",
+    "brand": "Acer",
+    "model": "Iconia Tab A700",
+    "price": "230",
+    "imgUrl": "https://itx-frontend-test.onrender.com/images/g18mWn2tnbOq2HJx98pTb.jpg"
+  },
+  {
+    "id": "AasKFs5EGbyAEIKkcHQcF",
+    "brand": "alcatel",
+    "model": "Flash (2017)",
+    "price": "",
+    "imgUrl": "https://itx-frontend-test.onrender.com/images/AasKFs5EGbyAEIKkcHQcF.jpg"
+  }
+]
