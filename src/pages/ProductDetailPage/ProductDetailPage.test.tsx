@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { http } from 'msw';
 import { API, fixtures, server } from '../../test/server';
 import { renderRoute } from '../../test/renderRoute';
@@ -28,7 +28,7 @@ describe('ProductDetailPage', () => {
     }
     expect(specs.getByText('260 g')).toBeInTheDocument();
     expect(specs.getByText(/720 x 1280 pixels/)).toBeInTheDocument();
-    expect(document.title).toBe('Acer Iconia Talk S | Phone Shop');
+    await waitFor(() => expect(document.title).toBe('Acer Iconia Talk S | Phone Shop'));
   });
 
   it('marks missing data instead of leaving blanks', async () => {
