@@ -6,12 +6,20 @@
 
 .frame[data-size='card'] {
   aspect-ratio: 4 / 4.2;
-  padding: var(--space-4);
+  padding: clamp(var(--space-2), 3vw, var(--space-4));
 }
 
 .frame[data-size='detail'] {
-  aspect-ratio: 4 / 4.4;
-  padding: var(--space-6);
+  height: 16rem;
+  padding: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .frame[data-size='detail'] {
+    height: auto;
+    aspect-ratio: 4 / 4.4;
+    padding: var(--space-6);
+  }
 }
 
 .image {

@@ -6,7 +6,7 @@ export function CartBadge() {
   const label = `Cart, ${count} ${count === 1 ? 'item' : 'items'}`;
 
   return (
-    <p className={styles.badge} aria-label={label} title={label}>
+    <p className={styles.badge} title={label}>
       <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path
           d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.76L20 8H6.2"
@@ -22,6 +22,7 @@ export function CartBadge() {
       <span className={styles.count} aria-hidden="true">
         {count}
       </span>
+      <span className="visually-hidden">{label}</span>
     </p>
   );
 }

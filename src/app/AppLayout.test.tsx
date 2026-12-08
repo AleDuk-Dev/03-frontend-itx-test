@@ -10,7 +10,7 @@ describe('App shell', () => {
 
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
     expect(within(breadcrumb).getByText('Phones')).toHaveAttribute('aria-current', 'page');
-    expect(within(header).getByLabelText('Cart, 0 items')).toBeInTheDocument();
+    expect(within(header).getByText('Cart, 0 items')).toBeInTheDocument();
     await screen.findByRole('heading', { level: 1 });
   });
 
@@ -34,12 +34,12 @@ describe('App shell', () => {
   it('reads the persisted cart count and ignores corrupt values', () => {
     localStorage.setItem('itx:v1:cart-count', '3');
     const { unmount } = renderRoute('/');
-    expect(screen.getByLabelText('Cart, 3 items')).toBeInTheDocument();
+    expect(screen.getByText('Cart, 3 items')).toBeInTheDocument();
     unmount();
 
     localStorage.setItem('itx:v1:cart-count', '{"oops":');
     renderRoute('/');
-    expect(screen.getByLabelText('Cart, 0 items')).toBeInTheDocument();
+    expect(screen.getByText('Cart, 0 items')).toBeInTheDocument();
   });
 
   it('offers a skip link to the main content', () => {

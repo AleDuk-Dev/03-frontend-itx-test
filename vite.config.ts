@@ -14,5 +14,6 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: { modules: { classNameStrategy: 'non-scoped' } },
     restoreMocks: true,
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });

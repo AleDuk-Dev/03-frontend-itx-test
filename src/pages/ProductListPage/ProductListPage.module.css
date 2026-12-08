@@ -24,15 +24,15 @@
 }
 
 /*
- * Auto-fills as many 220px+ columns as fit, but each column is at least a
- * quarter of the row, so there are never more than four.
+ * Auto-fills as many 152px+ columns as fit (two on a phone), but each column
+ * is at least a quarter of the row, so there are never more than four.
  */
 .grid {
-  --gap: var(--space-4);
+  --gap: clamp(var(--space-3), 2vw, var(--space-4));
   display: grid;
   grid-template-columns: repeat(
     auto-fill,
-    minmax(max(13.75rem, calc((100% - 3 * var(--gap)) / 4)), 1fr)
+    minmax(max(9.5rem, calc((100% - 3 * var(--gap)) / 4)), 1fr)
   );
   gap: var(--gap);
   list-style: none;

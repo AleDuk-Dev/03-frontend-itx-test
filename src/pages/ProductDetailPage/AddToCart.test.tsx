@@ -38,12 +38,12 @@ describe('Add to cart', () => {
     const { user, unmount } = renderRoute(`/product/${ids.flash}`);
 
     await user.click(await screen.findByRole('button', { name: 'Add to cart' }));
-    expect(await screen.findByLabelText('Cart, 3 items')).toBeInTheDocument();
+    expect(await screen.findByText('Cart, 3 items')).toBeInTheDocument();
     expect(screen.getByText('Added to your cart. You have 3 items.')).toBeVisible();
     unmount();
 
     renderRoute('/');
-    expect(screen.getByLabelText('Cart, 3 items')).toBeInTheDocument();
+    expect(screen.getByText('Cart, 3 items')).toBeInTheDocument();
   });
 
   it('sends one request when the button is double-clicked', async () => {
@@ -61,7 +61,7 @@ describe('Add to cart', () => {
     await user.click(screen.getByRole('button', { name: 'Adding…' }));
     release();
 
-    expect(await screen.findByLabelText('Cart, 1 item')).toBeInTheDocument();
+    expect(await screen.findByText('Cart, 1 item')).toBeInTheDocument();
     expect(bodies).toHaveLength(1);
   });
 
@@ -73,7 +73,7 @@ describe('Add to cart', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Add to cart' }));
     expect(await screen.findByRole('alert')).toHaveTextContent("We couldn't add this phone");
-    expect(screen.getByLabelText('Cart, 0 items')).toBeInTheDocument();
+    expect(screen.getByText('Cart, 0 items')).toBeInTheDocument();
   });
 
   it('treats a response without a valid count as a failure', async () => {
@@ -82,6 +82,6 @@ describe('Add to cart', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Add to cart' }));
     expect(await screen.findByRole('alert')).toBeVisible();
-    expect(screen.getByLabelText('Cart, 0 items')).toBeInTheDocument();
+    expect(screen.getByText('Cart, 0 items')).toBeInTheDocument();
   });
 });
